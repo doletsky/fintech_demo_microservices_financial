@@ -1,0 +1,50 @@
+__pycache__/
+*.pyc
+.env
+*.egg-info/
+.pytest_cache/
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Docker
+*.pid
+*.db
+docker-compose.override.yml
+account_service/__pycache__/
+transaction_service/__pycache__/
+account_service/*.pyc
+transaction_service/*.pyc
+account_service/.env
+transaction_service/.env
+account_service/.pytest_cache/
+transaction_service/.pytest_cache/
+
+# Test & coverage
+.coverage
+coverage.xml
+htmlcov/
+*.cover
+*.py,cover
+nosetests.xml
+test-results/
+
+# Build
+build/
+dist/
+*.egg
+*.egg-info/
+*.manifest
+*.spec
+*.bak
+*.swp
