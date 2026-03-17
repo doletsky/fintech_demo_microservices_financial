@@ -1,37 +1,37 @@
-# Микросервисная система финансового учёта
+# Microservices Financial System
 
-Микросервисная архитектура для финансового учёта: **Сервис A** (Django/DRF) — управление аккаунтами, **Сервис B** (FastAPI) — обработка транзакций. Связь через **RabbitMQ**, мок-сервис PayPal, полный observability-стек.
+Microservices architecture for financial accounting: **Service A** (Django/DRF) — account management, **Service B** (FastAPI) — transaction processing. Communication via **RabbitMQ**, PayPal mock service, full observability stack.
 
-## Архитектура
+## Architecture
 
 ```
 ┌──────────────┐     RabbitMQ      ┌──────────────────┐
-│  Сервис A    │◄────────────────►│   Сервис B        │
-│  (Django)    │  transaction_queue │   (FastAPI)       │
-│  Аккаунты    │                   │   Транзакции      │
-│  PostgreSQL  │                   │   MySQL           │
-└──────────────┘                   │   + Мок PayPal    │
+│  Service A   │◄───────────────►│   Service B      │
+│  (Django)    │  transaction_queue │   (FastAPI)     │
+│  Accounts    │                   │   Transactions  │
+│  PostgreSQL  │                   │   MySQL         │
+└──────────────┘                   │   + Mock PayPal │
                                    └──────────────────┘
 ```
 
-## Возможности
+## Features
 
-- Сервис A: CRUD аккаунтов, управление балансом, async обновление через очередь
-- Сервис B: идемпотентные транзакции, дедупликация, мок PayPal
-- RabbitMQ для асинхронного обмена сообщениями (transaction_queue)
-- Изоляция компонентов, журналирование, восстановление
-- Structured JSON logging в обоих сервисах
-- Loki + Promtail + Grafana с лейблами (service, transaction_id, payment_status)
-- PostgreSQL для аккаунтов, MySQL для транзакций
+- Service A: CRUD accounts, balance management, async update via queue
+- Service B: idempotent transactions, deduplication, PayPal mock
+- RabbitMQ for async message exchange (transaction_queue)
+- Component isolation, logging, recovery
+- Structured JSON logging in both services
+- Loki + Promtail + Grafana with labels (service, transaction_id, payment_status)
+- PostgreSQL for accounts, MySQL for transactions
 
-## Стек
+## Stack
 
-| Компонент | Технология |
-|-----------|------------|
-| Сервис A | Django 5.x + DRF |
-| Сервис B | FastAPI (async) |
-| Очередь | RabbitMQ |
-| БД аккаунтов | PostgreSQL |
-| БД транзакций | MySQL |
-| Логи | Loki + Promtail + Grafana |
-| Контейнеризация | Docker + docker-compose |
+| Component      | Technology                |
+|---------------|---------------------------|
+| Service A     | Django 5.x + DRF          |
+| Service B     | FastAPI (async)           |
+| Queue         | RabbitMQ                  |
+| Accounts DB   | PostgreSQL                |
+| Transactions DB | MySQL                   |
+| Logging       | Loki + Promtail + Grafana |
+| Container     | Docker + docker-compose   |
